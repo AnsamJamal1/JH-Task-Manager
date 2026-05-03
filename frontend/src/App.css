@@ -1,40 +1,86 @@
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  animation: backgroundShift 10s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+  0%, 100% { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+  50% { background: linear-gradient(135deg, #e8f4f8 0%, #b8d4e3 100%); }
+}
+
 .app {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e1e8ed;
+  font-family: 'Roboto', sans-serif;
+  position: relative;
+  animation: backgroundPulse 6s ease-in-out infinite, fadeInUp 0.8s ease-out;
+}
+
+@keyframes backgroundPulse {
+  0%, 100% { background-color: #ffffff; }
+  50% { background-color: #f2c9e0; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 h1 {
   text-align: center;
-  color: #333;
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: 300;
 }
 
 .task-form {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
 .task-form input {
   flex: 1;
-  padding: 10px;
+  padding: 12px 16px;
   font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.task-form input:focus {
+  border-color: #3498db;
 }
 
 .task-form button {
-  padding: 10px 20px;
-  background-color: #08895c;
+  padding: 12px 24px;
+  background-color: #3498db;
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
 }
 
 .task-form button:hover {
-  background-color: #29a443;
+  background-color: #2980b9;
 }
 
 .task-list {
@@ -46,29 +92,33 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 15px;
-  margin-bottom: 10px;
-  background-color: #aac9ec; 
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  background-color: #e6f7ff;
   border-radius: 8px;
   cursor: pointer;
-  color: white; 
-  font-weight: 500; 
-  font-size: 16px; 
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  transition: all 0.2s ease; 
+  color: #34495e;
+  font-weight: 400;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.task-item:hover {
+  background-color: #d5dbdb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .task-item.completed {
-  background-color: #f9f9c0;
-  color: #333;
+  background-color: #ffffe0;
+  color: #34495e;
   text-decoration: line-through;
-  font-weight: 500;
 }
-
 
 .task-item.completed span {
   text-decoration: line-through;
-  color: #6c757d;
+  color: #7f8c8d;
 }
 
 .task-item span {
@@ -76,25 +126,28 @@ h1 {
 }
 
 .delete-btn {
-  background-color: #be3846;
+  background-color: #e74c3c;
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 5px 10px;
+  border-radius: 6px;
+  padding: 8px 12px;
   cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
 }
 
 .delete-btn:hover {
-  background-color: #c82333;
+  background-color: #c0392b;
 }
 
 .loading, .error, .no-tasks {
   text-align: center;
   margin-top: 20px;
+  color: #7f8c8d;
 }
 
 .error {
-  color: red;
+  color: #e74c3c;
 }
 
 .filter-buttons {
@@ -103,15 +156,24 @@ h1 {
   margin-bottom: 20px;
   justify-content: center;
 }
+
 .filter-buttons button {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 20px;
+  padding: 10px 20px;
+  border: 2px solid #3498db;
+  border-radius: 25px;
   cursor: pointer;
-  background-color: #d9eefb;
-  transition: 0.2s;
+  background-color: transparent;
+  color: #3498db;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
+
 .filter-buttons button.active {
-  background-color: #08895c;
+  background-color: #3498db;
+  color: white;
+}
+
+.filter-buttons button:hover {
+  background-color: #3498db;
   color: white;
 }
