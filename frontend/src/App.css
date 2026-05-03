@@ -177,3 +177,61 @@ h1 {
   background-color: #3498db;
   color: white;
 }
+
+@media (max-width: 768px) {
+  .app {
+    margin: 20px;
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+
+  .task-form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .delete-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+
+  .filter-buttons button {
+    flex: 1 1 45%;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .task-form input,
+  .task-form button,
+  .filter-buttons button,
+  .delete-btn {
+    font-size: 15px;
+  }
+}
